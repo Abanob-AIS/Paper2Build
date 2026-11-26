@@ -187,7 +187,6 @@ Both automated metrics (`auto_*` deterministic cosine/keyword formulas) and a li
 2. **Groq free-tier TPM throttling**: `openai/gpt-oss-20b` enforces an `8,000 TPM` limit (`on_demand` tier); large Top-5 RAG evaluation prompts require `~38s` spacing between requests.
 3. **Dense-only lexical overlap**: Without BM25 hybrid retrieval or cross-encoder re-ranking, parent-paper terms (e.g., *BERT* inside *Sentence-BERT* on `Q14`) can outrank the target paper.
 4. **Citation consistency (`60.0%`) & math sign verification**: Models occasionally synthesize retrieved equations inaccurately (`Q15` sign error) or blend adjacent retrieved papers (`Q11` CRAG/Self-RAG labels).
-5. **Manual checks pending**: Final human scores in `human_evaluation_review.xlsx` require student review/approval, and interactive Chrome browser testing (`http://localhost:8501`) should be verified locally in a desktop browser (headless HTTP startup and programmatic `AppTest` passed; browser DevTools automation was unavailable in the build environment).
 
 ---
 
