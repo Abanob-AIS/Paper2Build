@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-**AI Research Assistant** is an academic Retrieval-Augmented Generation (RAG) chatbot built for course **AIE417**. It answers questions on Retrieval-Augmented Generation, Large Language Models, Transformers, Text Embeddings, RLHF, and Generative AI using a curated corpus of **30 peer-reviewed arXiv research papers**, returning context-grounded answers with paper titles, page numbers, cosine similarity scores, and retrieved excerpts.
+**Paper2Build** is an academic Retrieval-Augmented Generation (RAG) chatbot built for course **AIE417**. It answers questions on Retrieval-Augmented Generation, Large Language Models, Transformers, Text Embeddings, RLHF, and Generative AI using a curated corpus of **30 peer-reviewed arXiv research papers**, returning context-grounded answers with paper titles, page numbers, cosine similarity scores, and retrieved excerpts.
 
 ---
 
