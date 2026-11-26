@@ -1,4 +1,4 @@
-# AI Research Assistant: A RAG-Powered Chatbot for Understanding RAG and Large Language Models
+# Paper2Build: A RAG-Powered Chatbot for Understanding RAG and Large Language Models
 
 ## 1. Project Overview
 
