@@ -1,0 +1,410 @@
+question_id,question,topic,difficulty,expected_answer,generated_answer,total_latency_s,query_answer_cosine,answer_relevance_1_5,answer_correctness_1_5
+1,What is Retrieval-Augmented Generation?,RAG,basic,"retrieval, generation, knowledge, parametric, non-parametric","**Retrieval‑Augmented Generation (RAG)** is a hybrid approach that combines a *retrieval* system with a *generation* model to produce more accurate, up‑to‑date, and context‑rich responses.
+
+| Component | Role |
+|-----------|------|
+| **Retriever** | Searches a large external knowledge base (e.g., a document corpus, database, or web index) for passages that are relevant to the user’s query. |
+| **Generator** | A language model (often a transformer like GPT‑4, LLaMA, etc.) that takes the retrieved passages as additional input and generates the final answer. |
+
+### How it works
+
+1. **Query encoding** – The user’s question is encoded into a vector (or token sequence).
+2. **Retrieval** – The vector is used to fetch the top‑k most relevant documents or passages from the knowledge base.
+3. **Fusion** – The retrieved text is concatenated or otherwise combined with the original query and fed into the language model.
+4. **Generation** – The model generates a response conditioned on both the query and the retrieved content.
+5. **Optional re‑ranking** – Some pipelines re‑rank the generated outputs or the retrieved passages to improve quality.
+
+### Why use RAG?
+
+| Benefit | Explanation |
+|---------|-------------|
+| **Up‑to‑date knowledge** | The retriever can pull in recent documents, so the generator can answer questions about events after the model’s training cutoff. |
+| **Reduced hallucination** | Grounding the generation in real text lowers the chance of fabricating facts. |
+| **Scalability** | Only a small subset of documents is processed by the heavy language model, keeping inference efficient. |
+| **Explainability** | The retrieved passages can be shown to users, providing transparency about the source of information. |
+
+### Typical use cases
+
+- Question‑answering systems (e.g., customer support bots)
+- Conversational agents that need factual accuracy
+- Summarization of large documents
+- Knowledge‑base search with natural‑language output
+
+In short, Retrieval‑Augmented Generation augments a generative model with external, up‑to‑date information, yielding responses that are both fluent and factually grounded.",1.144,0.5671,3.57,3.33
+2,Why is RAG useful for Large Language Models?,RAG,basic,"hallucination, knowledge, accuracy, external, retrieval","**Retrieval‑Augmented Generation (RAG) is useful for Large Language Models (LLMs) because it combines the strengths of two complementary approaches:**
+
+| What RAG Adds | Why It Matters for LLMs |
+|---------------|--------------------------|
+| **External Knowledge Retrieval** | LLMs are trained on static corpora and can become outdated or lack niche facts. Retrieval pulls in up‑to‑date or domain‑specific documents at inference time. |
+| **Contextual Expansion** | The model can incorporate longer passages than its internal context window, effectively extending its “memory” without changing architecture. |
+| **Hallucination Reduction** | By grounding responses in retrieved text, the model is less likely to fabricate details; it can cite or paraphrase real sources. |
+| **Explainability & Trust** | Providing the source passage lets users verify claims and understand how the answer was derived. |
+| **Fine‑tuning Efficiency** | Instead of re‑training the entire model for new knowledge, a retrieval system can be updated independently, saving compute and time. |
+| **Adaptability** | The same base LLM can serve many domains (medicine, law, tech) by swapping the retrieval index, making it a versatile foundation. |
+
+**In short, RAG turns an LLM from a purely generative engine into a knowledge‑grounded assistant that can stay current, answer more accurately, and be more transparent.**",2.022,0.4497,2.84,3.73
+3,What is the difference between RAG and traditional LLM generation?,RAG,intermediate,"retrieval, parametric, external knowledge, context","**RAG (Retrieval‑Augmented Generation) vs. Traditional LLM Generation**
+
+| Aspect | Traditional LLM Generation | Retrieval‑Augmented Generation (RAG) |
+|--------|----------------------------|-------------------------------------|
+| **Input** | Prompt + model’s internal knowledge (weights). | Prompt + *retrieved* external documents or facts. |
+| **Knowledge source** | Fixed, baked‑in during training. | Dynamic, up‑to‑date documents or databases queried at inference time. |
+| **Generation process** | The model predicts the next token solely from its internal parameters. | The model first retrieves relevant passages, then conditions its generation on those passages (often via a second “generation” step). |
+| **Accuracy / factuality** | Can hallucinate or be out‑of‑date because it relies on static training data. | Tends to be more fact‑accurate because it can pull in current, authoritative sources. |
+| **Latency** | One forward pass through the model. | Two passes: retrieval (often a vector search) + generation. |
+| **Scalability** | No external storage needed; only model size matters. | Requires a retrieval index (vector DB, search engine) that can scale independently of the model. |
+| **Use cases** | Creative writing, general QA where up‑to‑date facts are less critical. | Fact‑based Q&A, customer support, legal/medical information, any domain where up‑to‑date accuracy is essential. |
+| **Complexity** | Simpler pipeline: prompt → model → answer. | More complex pipeline: prompt → retrieval → augmented prompt → model → answer. |
+| **Explainability** | Harder to trace why a particular answer was produced. | Retrieval step provides a traceable source that can be inspected. |
+
+**Bottom line:**  
+Traditional LLM generation relies entirely on what the model learned during training, which can be stale or hallucinated. RAG augments the model with a retrieval step that pulls in fresh, relevant documents, making the output more grounded, accurate, and explainable.",0.874,0.4479,2.83,2.19
+4,How does document chunking affect retrieval quality?,RAG,intermediate,"chunk size, overlap, granularity, context window","**Document chunking**—splitting long documents into smaller, manageable pieces before indexing—has a direct impact on retrieval quality. The effect can be understood along three main dimensions:
+
+| Aspect | How chunking influences it | Practical implication |
+|--------|---------------------------|-----------------------|
+| **Recall** | • Smaller chunks mean each query term can match a chunk even if the term appears only in a part of the document. <br>• However, if a chunk is too small, the context needed to satisfy a query may be split across chunks, causing the system to miss the “full picture.” | • Use a chunk size that preserves enough context for the typical query (e.g., 500–1,000 words). |
+| **Precision** | • By narrowing the scope of each chunk, the system can rank more relevant passages higher, improving precision. <br>• Over‑splitting can create noisy, highly similar chunks that inflate similarity scores and hurt precision. | • Merge adjacent chunks that are highly similar or that together form a logical unit (e.g., a paragraph or section). |
+| **Latency & Index Size** | • More chunks → larger index, higher storage and query time. <br>• Fewer chunks → smaller index but risk of missing fine‑grained matches. | • Balance chunk count with available resources; consider hierarchical or sliding‑window chunking for long documents. |
+
+### Key Takeaways
+
+1. **Optimal Chunk Size**  
+   - Empirical studies suggest 500–1,000 words (≈3–5 paragraphs) often balances recall and precision for many domains.  
+   - For highly technical or legal texts, larger chunks (1,500–2,000 words) may be needed to preserve domain‑specific context.
+
+2. **Chunking Strategy Matters**  
+   - **Fixed‑size chunks** are simple but can cut off sentences or logical units.  
+   - **Semantic or section‑based chunking** (e.g., by headings, paragraphs, or natural language boundaries) preserves meaning and improves retrieval.  
+   - **Sliding windows** (overlap between chunks) help capture cross‑chunk context at the cost of index duplication.
+
+3. **Post‑retrieval Re‑ranking**  
+   - Even with optimal chunking, re‑ranking the top‑k chunks using a larger‑context model (e.g., a transformer that can read the whole document) can recover any lost context and boost final accuracy.
+
+4. **Evaluation**  
+   - Measure both **recall@k** and **precision@k** across different chunk sizes.  
+   - Use domain‑specific metrics (e.g., F1 for legal case retrieval) to capture the trade‑offs that matter most.
+
+In short, chunking improves retrieval by making documents searchable at a finer granularity, but if chunks are too small or poorly aligned with natural document structure, the system can lose context and hurt both recall and precision. Choosing a chunking strategy that respects the document’s logical units and the typical query length is key to maintaining high retrieval quality.",1.295,0.7942,4.96,3.64
+5,What are text embeddings?,Embeddings,basic,"vector, representation, semantic, numerical, meaning","**Text embeddings** are numerical vector representations of words, phrases, sentences, or entire documents. They map textual data into a continuous, high‑dimensional space (often 50–1,000 dimensions) such that semantically similar texts are close together in that space.  
+
+Key points:
+
+1. **Purpose** – Enable machine‑learning models to process language by converting discrete tokens into continuous values.
+2. **How they’re created** – Trained on large corpora using neural networks (e.g., Word2Vec, GloVe, BERT, GPT, Sentence‑BERT). The training objective forces the model to capture syntactic and semantic relationships.
+3. **Applications** – Similarity search, clustering, classification, recommendation, question‑answering, and many NLP tasks.
+4. **Types** –  
+   - *Word embeddings* (static or contextual).  
+   - *Sentence/paragraph embeddings* (e.g., Universal Sentence Encoder, Sentence‑BERT).  
+   - *Document embeddings* (e.g., Doc2Vec, transformer‑based pooling).
+
+In short, embeddings turn text into a form that algorithms can easily compare, learn from, and manipulate.",0.908,0.6342,3.98,3.54
+6,How does cosine similarity work?,Embeddings,basic,"angle, dot product, norm, similarity, direction","**Cosine similarity** measures how similar two vectors are by looking at the angle between them.  
+It is defined as the cosine of that angle, which is the dot product of the vectors divided by the product of their magnitudes.
+
+---
+
+### Formula
+
+For two non‑zero vectors \( \mathbf{A} \) and \( \mathbf{B} \):
+
+\[
+\text{cosine\_similarity}(\mathbf{A}, \mathbf{B}) =
+\frac{\mathbf{A} \cdot \mathbf{B}}
+     {\|\mathbf{A}\| \, \|\mathbf{B}\|}
+= \frac{\sum_{i=1}^{n} A_i B_i}
+       {\sqrt{\sum_{i=1}^{n} A_i^2}\;\sqrt{\sum_{i=1}^{n} B_i^2}}
+\]
+
+- \( \mathbf{A} \cdot \mathbf{B} \) is the dot product (sum of element‑wise products).  
+- \( \|\mathbf{A}\| \) and \( \|\mathbf{B}\| \) are Euclidean norms (lengths) of the vectors.
+
+---
+
+### Interpretation
+
+| Cosine similarity | Angle | Interpretation |
+|-------------------|-------|----------------|
+| 1 | 0° | Vectors point in the same direction (identical orientation). |
+| 0 | 90° | Vectors are orthogonal (no similarity). |
+| –1 | 180° | Vectors point in opposite directions (maximally dissimilar). |
+
+- **Range**: \([-1, 1]\).  
+- In many applications (e.g., text similarity, recommendation systems) vectors are non‑negative, so the range effectively becomes \([0, 1]\).
+
+---
+
+### Why use it?
+
+- **Scale‑invariant**: It depends only on direction, not on magnitude.  
+- **Robust to vector length differences**: Useful when vectors represent frequencies or counts that vary in scale.  
+- **Computationally simple**: Requires only dot product and norms.
+
+---
+
+### Example (Python)
+
+```python
+import numpy as np
+
+A = np.array([1, 2, 3])
+B = np.array([4, 5, 6])
+
+cos_sim = np.dot(A, B) / (np.linalg.norm(A) * np.linalg.norm(B))
+print(cos_sim)  # ≈ 0.9746
+```
+
+This value close to 1 indicates that \(A\) and \(B\) are very similar in direction.",1.25,0.7154,4.48,4.57
+7,What is the role of the Transformer architecture in NLP?,Transformers,intermediate,"attention, self-attention, encoder, decoder, parallelization","The Transformer architecture is the foundational model for modern natural‑language processing (NLP). Its key roles are:
+
+1. **Sequence modeling without recurrence** – By using self‑attention, Transformers process all tokens in parallel, enabling efficient training on long sequences and capturing long‑range dependencies that RNNs struggled with.
+
+2. **Scalable pre‑training** – Large‑scale unsupervised objectives (e.g., masked language modeling, next‑sentence prediction) are trained on Transformer backbones, producing rich contextual embeddings that transfer to many downstream tasks.
+
+3. **Fine‑tuning versatility** – A single pre‑trained Transformer can be adapted to classification, generation, translation, summarization, question answering, etc., by adding task‑specific heads.
+
+4. **Attention‑based interpretability** – Attention weights provide insight into which tokens influence predictions, aiding debugging and analysis.
+
+5. **Foundation for advanced models** – Variants such as BERT, GPT, RoBERTa, T5, and many others are built on the Transformer, driving state‑of‑the‑art performance across NLP benchmarks.
+
+In short, the Transformer provides a scalable, flexible, and powerful framework that underpins almost all contemporary NLP systems.",0.82,0.6454,4.05,2.36
+8,What is Reinforcement Learning from Human Feedback?,RLHF,intermediate,"reward model, human preferences, fine-tuning, alignment, PPO","**Reinforcement Learning from Human Feedback (RLHF)** is a training paradigm that combines reinforcement learning (RL) with human‑provided signals to shape an agent’s behavior. Instead of relying solely on a hand‑crafted reward function, RLHF uses human judgments—often in the form of preferences or ratings—to guide the learning process. The typical workflow is:
+
+1. **Collect Human Feedback**  
+   - Humans evaluate or rank a set of agent outputs (e.g., text completions, actions, or trajectories).  
+   - The feedback can be binary (preferred vs. not preferred), ordinal (ranked list), or scalar ratings.
+
+2. **Train a Reward Model**  
+   - A neural network (or other model) is trained to predict the human preference scores from the agent’s outputs.  
+   - This reward model serves as a differentiable surrogate for the true human reward.
+
+3. **Policy Optimization**  
+   - The agent’s policy is updated using standard RL algorithms (e.g., Proximal Policy Optimization, PPO) to maximize the predicted reward from the reward model.  
+   - The policy is thus steered toward behaviors that humans find desirable.
+
+4. **Iterate and Refine**  
+   - New agent outputs are generated, humans provide additional feedback, and the reward model is retrained or fine‑tuned.  
+   - This loop continues until the agent’s behavior aligns with human preferences.
+
+**Key Benefits**
+
+- **Alignment with Human Values**: RLHF helps ensure that AI systems act in ways humans find useful or safe.  
+- **Flexibility**: It can be applied to a wide range of tasks—text generation, dialogue systems, robotics, etc.  
+- **Reduced Need for Explicit Reward Engineering**: Human feedback can capture complex, nuanced objectives that are hard to encode manually.
+
+**Common Applications**
+
+- Large language models (e.g., GPT‑4, ChatGPT) fine‑tuned to produce helpful, harmless, and honest responses.  
+- Robotics, where human demonstrations or preferences guide safe navigation or manipulation.  
+- Game AI, where player feedback shapes more engaging or challenging opponents.
+
+In short, RLHF is a bridge between human judgment and machine learning, enabling agents to learn policies that reflect what humans actually want.",1.058,0.679,4.26,4.01
+9,What are the main challenges of RAG systems?,RAG,intermediate,"retrieval quality, context length, noise, latency","**Main challenges of Retrieval‑Augmented Generation (RAG) systems**
+
+| # | Challenge | Why it matters |
+|---|-----------|----------------|
+| 1 | **Retrieval quality & relevance** | If the retrieved documents are noisy, irrelevant, or incomplete, the generator will produce hallucinations or wrong answers. |
+| 2 | **Latency & scalability** | Real‑time retrieval from large corpora (or multiple sources) can be slow; balancing speed with coverage is hard. |
+| 3 | **Indexing & update lag** | Keeping the retrieval index fresh with new content is non‑trivial; stale indexes lead to outdated answers. |
+| 4 | **Document representation** | Choosing embeddings, tokenization, and indexing structures that capture semantics while remaining efficient. |
+| 5 | **Fusion strategy** | Deciding how to combine retrieved passages with the model’s internal knowledge (e.g., prompt design, attention weighting). |
+| 6 | **Hallucination mitigation** | Even with retrieval, the model can still hallucinate facts; controlling this requires careful fine‑tuning or post‑processing. |
+| 7 | **Privacy & data governance** | Retrieving from user‑generated or sensitive corpora raises compliance and security concerns. |
+| 8 | **Evaluation & metrics** | Standard NLP metrics don’t capture retrieval‑generation trade‑offs; developing robust benchmarks is ongoing. |
+| 9 | **Robustness to adversarial queries** | Attackers can craft queries that trick the retrieval or generation components into producing harmful content. |
+|10 | **Multimodal & cross‑lingual support** | Extending RAG to images, audio, or multiple languages adds complexity to retrieval and fusion. |
+
+Addressing these challenges typically involves better indexing (e.g., dense retrieval, hybrid sparse‑dense), efficient caching, dynamic re‑ranking, tighter integration of retrieval signals into the generation model, and rigorous evaluation pipelines.",5.408,0.1669,1.1,2.97
+10,How can RAG reduce hallucinations in LLMs?,RAG,intermediate,"grounding, evidence, factual, external knowledge","Retrieval‑augmented generation (RAG) reduces hallucinations by grounding the model’s output in real, up‑to‑date documents rather than relying solely on its internal knowledge. The key mechanisms are:
+
+1. **External evidence** – The model retrieves relevant passages from a curated corpus (e.g., Wikipedia, company docs, scientific papers) and uses them as context. This gives the model a factual anchor.
+
+2. **Prompt conditioning** – The retrieved text is fed into the prompt (or as a “memory” vector), so the generation is conditioned on concrete evidence. The model is less likely to fabricate details that aren’t present in the retrieved material.
+
+3. **Verification step** – Some RAG pipelines include a post‑generation check where the model or a separate verifier compares the answer against the retrieved passages, flagging or correcting unsupported claims.
+
+4. **Dynamic knowledge base** – Because the retrieval source can be updated independently of the model, RAG can reflect new facts without retraining the LLM, preventing outdated or invented information.
+
+By combining retrieval with generation, RAG shifts the balance from purely generative hallucination to evidence‑based responses, markedly lowering the frequency and severity of hallucinated content.",0.794,0.3532,2.25,3.4
+11,What is Self-RAG and how does it improve upon standard RAG?,RAG,advanced,"self-reflection, critique, retrieval decision, adaptive","**Self‑RAG** (Self‑Retrieval‑Augmented Generation) is a variant of the standard Retrieval‑Augmented Generation (RAG) framework that incorporates *self‑retrieval*—the model’s own internal representations—into the retrieval process.  
+
+| Feature | Standard RAG | Self‑RAG |
+|---------|--------------|----------|
+| **Retrieval source** | External datastore (e.g., vector‑search over documents) | External datastore **plus** the model’s own hidden states or generated text |
+| **Query construction** | Uses the user prompt (or a prompt‑derived query) | Uses a *self‑generated* query derived from the model’s intermediate representations |
+| **Retrieval granularity** | Usually document‑ or passage‑level | Can be finer (token‑ or sub‑token‑level) because the model can query its own hidden vectors |
+| **Training signal** | Retrieval loss + generation loss | Retrieval loss is guided by both external relevance and internal consistency, often with a *self‑consistency* loss |
+| **Benefits** | Adds factual grounding, reduces hallucination | 1. **Higher relevance** – the model can ask for the exact information it needs. 2. **Reduced hallucination** – self‑retrieval acts as a sanity check against the model’s own predictions. 3. **Efficiency** – fewer external look‑ups are needed; the model can reuse its own context. 4. **Adaptability** – works well in low‑resource or domain‑specific settings where external corpora are limited. |
+
+### How Self‑RAG works
+
+1. **Forward pass**: The model processes the input and generates an intermediate hidden representation (e.g., the last‑layer embedding of the query token).
+2. **Self‑query generation**: This representation is projected into a query vector that is used to retrieve relevant passages from an external index *and* from a cache of the model’s own past hidden states or generated tokens.
+3. **Fusion**: Retrieved passages (external + self‑retrieved) are fused (e.g., via attention or concatenation) and fed back into the decoder.
+4. **Losses**:  
+   * Retrieval loss encourages the retrieved passages to be useful for the final answer.  
+   * Self‑consistency loss penalizes discrepancies between the model’s own predictions and the retrieved content, encouraging alignment.
+
+### Why it improves over standard RAG
+
+- **Contextual alignment**: By retrieving from its own internal state, the model can focus on the exact sub‑context that led to a potential hallucination, making corrections more precise.
+- **Reduced reliance on external data**: In domains with sparse corpora, Self‑RAG can bootstrap knowledge from the model’s own prior generations.
+- **Dynamic query refinement**: The model can iteratively refine its query based on what it has already retrieved, leading to a more targeted search.
+- **Better grounding**: The self‑consistency objective ensures that the final answer is not only supported by external facts but also internally coherent.
+
+In short, Self‑RAG augments the classic RAG pipeline with an internal retrieval loop that lets the model “ask itself” for the information it needs, yielding more accurate, grounded, and efficient generation.",1.466,0.3388,2.16,1.88
+12,How does Dense Passage Retrieval work?,RAG,advanced,"dual encoder, BERT, dense vectors, in-batch negatives","**Dense Passage Retrieval (DPR)** is a modern, neural‑network based approach for retrieving relevant text passages (e.g., from a large knowledge base) given a user query. It replaces traditional sparse‑term methods (TF‑IDF, BM25) with dense, continuous vector representations that capture semantic similarity.
+
+---
+
+## 1. Core Idea
+
+- **Dual‑Encoder Architecture**  
+  - **Query Encoder**: Maps a query \(q\) to a dense vector \(v_q \in \mathbb{R}^d\).  
+  - **Passage Encoder**: Maps each passage \(p\) to a dense vector \(v_p \in \mathbb{R}^d\).  
+  - Both encoders are usually transformer‑based (e.g., BERT, RoBERTa) and share the same architecture but have independent parameters.
+
+- **Similarity Scoring**  
+  - Retrieval is performed by computing the dot product (or cosine similarity) between \(v_q\) and all passage vectors \(v_p\).  
+  - The top‑\(k\) passages with the highest similarity scores are returned.
+
+---
+
+## 2. Training Procedure
+
+1. **Positive Pair Construction**  
+   - For each query \(q\), a *gold* passage \(p^+\) that truly answers the query is identified (e.g., from a QA dataset).
+
+2. **Negative Sampling**  
+   - A set of *negative* passages \(\{p^-_1, p^-_2, \dots\}\) that do **not** answer the query is sampled.  
+   - Hard negatives (semantically similar but incorrect) are especially useful.
+
+3. **Contrastive Loss (InfoNCE / Triplet Loss)**  
+   - The model is trained to maximize similarity between \(q\) and \(p^+\) while minimizing similarity with negatives.  
+   - Example loss for a single query:
+     \[
+     \mathcal{L} = -\log \frac{\exp(v_q \cdot v_{p^+}/\tau)}{\exp(v_q \cdot v_{p^+}/\tau) + \sum_{i}\exp(v_q \cdot v_{p^-_i}/\tau)}
+     \]
+     where \(\tau\) is a temperature hyper‑parameter.
+
+4. **Batch‑wise Negative Sharing**  
+   - In practice, all passages in a batch serve as negatives for every query in that batch, greatly increasing negative diversity.
+
+5. **Fine‑tuning**  
+   - The encoders are fine‑tuned on a large QA or retrieval dataset (e.g., Natural Questions, MS MARCO).  
+   - After training, the passage encoder is frozen and used to pre‑compute vectors for the entire corpus.
+
+---
+
+## 3. Retrieval Pipeline
+
+1. **Pre‑compute Passage Vectors**  
+   - Encode every passage in the knowledge base once and store the vectors in an efficient index (FAISS, HNSW, etc.).
+
+2. **Query Encoding**  
+   - Encode the user query on the fly to obtain \(v_q\).
+
+3. **Approximate Nearest Neighbor Search**  
+   - Use the index to find the top‑\(k\) passages whose vectors are closest to \(v_q\) (by dot product or cosine similarity).
+
+4. **Post‑processing**  
+   - Optionally re‑rank the retrieved passages with a more powerful model (e.g., a cross‑encoder) or filter by length, source, etc.
+
+---
+
+## 4. Advantages Over Sparse Retrieval
+
+| Feature | DPR | Traditional Sparse (BM25) |
+|---------|-----|---------------------------|
+| Semantic matching | ✔ | ✖ |
+| Robust to paraphrase | ✔ | ✖ |
+| Requires no term statistics | ✔ | ✖ |
+| Index size (dense vectors) | Larger but manageable | Smaller |
+| Retrieval speed | Fast with ANN | Fast with inverted index |
+
+---
+
+## 5. Typical Use Cases
+
+- **Question‑Answering**: Retrieve supporting passages for a question before feeding them to a reader model.  
+- **Chatbots**: Provide context‑aware responses by fetching relevant documents.  
+- **Search Engines**: Offer semantic search capabilities beyond keyword matching.
+
+---
+
+### Quick Summary
+
+1. **Encode** queries and passages into dense vectors with two transformer encoders.  
+2. **Train** with contrastive loss using positive/negative pairs.  
+3. **Index** passage vectors once.  
+4. **Retrieve** by nearest‑neighbor search at query time.  
+
+This pipeline yields highly accurate, semantically aware retrieval that scales to millions of passages.",1.607,0.5639,3.55,3.02
+13,How does the self-attention mechanism work in Transformers?,Transformers,advanced,"query, key, value, scaled dot-product, multi-head","**Self‑attention in Transformers** is the core operation that lets each token in a sequence “attend” to every other token (including itself) to build a context‑aware representation. The process can be broken down into a few simple linear algebra steps:
+
+| Step | What happens | Why it matters |
+|------|--------------|----------------|
+| **1. Linear projections** | For each input token vector \(x_i\) (dimension \(d_{\text{model}}\)), we compute three new vectors:<br>• Query \(q_i = W_Q x_i\)<br>• Key   \(k_i = W_K x_i\)<br>• Value \(v_i = W_V x_i\)<br>All three weight matrices \(W_Q, W_K, W_V \in \mathbb{R}^{d_{\text{model}}\times d_k}\) are learned. | These projections allow the model to learn *different* ways of comparing tokens (queries vs. keys) and of aggregating information (values). |
+| **2. Compatibility scores** | For a pair of tokens \(i\) and \(j\), compute the dot product of their query and key:<br>\(\text{score}_{ij} = q_i^\top k_j\). | The dot product measures how “similar” or “relevant” token \(j\) is to token \(i\). |
+| **3. Scaling** | Divide each score by \(\sqrt{d_k}\):<br>\(\tilde{\text{score}}_{ij} = \frac{q_i^\top k_j}{\sqrt{d_k}}\). | Prevents the dot products from growing too large as dimensionality increases, which keeps the softmax gradients stable. |
+| **4. Softmax (attention weights)** | Apply softmax over the scores for each query token:<br>\(\alpha_{ij} = \text{softmax}_j(\tilde{\text{score}}_{ij}) = \frac{\exp(\tilde{\text{score}}_{ij})}{\sum_{l}\exp(\tilde{\text{score}}_{il})}\). | Converts raw scores into a probability distribution over all tokens, indicating how much token \(i\) should “pay attention” to token \(j\). |
+| **5. Weighted sum (output)** | For each token \(i\), compute the weighted sum of all value vectors:<br>\(z_i = \sum_j \alpha_{ij} v_j\). | This produces a new representation for token \(i\) that incorporates information from all other tokens, weighted by relevance. |
+| **6. Multi‑head extension** | Repeat steps 1‑5 \(h\) times with independent sets of \(W_Q, W_K, W_V\) (each head has its own \(d_k = d_{\text{model}}/h\)). Concatenate the \(h\) outputs and project back to \(d_{\text{model}}\). | Allows the model to capture different types of relationships (e.g., syntactic vs. semantic) in parallel. |
+
+### Summary
+
+- **Queries** ask “what do I need?”  
+- **Keys** provide “what each token offers.”  
+- **Values** carry the actual information to be aggregated.  
+- The dot‑product similarity, scaled and softmaxed, yields attention weights that determine how much each token contributes to the new representation of every other token.
+
+This self‑attention mechanism is applied in every Transformer layer (both encoder and decoder), enabling the model to build rich, context‑sensitive embeddings without relying on recurrence or convolution.",1.236,0.5387,3.39,2.56
+14,How does Sentence-BERT generate sentence embeddings?,Embeddings,advanced,"siamese, triplet, BERT, pooling, sentence-level","Sentence‑BERT (SBERT) builds on BERT by adding a pooling layer and a siamese/triplet training objective so that the resulting vector can be used directly for similarity tasks.
+
+**Key steps**
+
+1. **Token‑level encoding**  
+   - A sentence is tokenised and fed into a pre‑trained BERT (or RoBERTa, DistilBERT, etc.).  
+   - BERT produces contextualised hidden states for every token (including special `[CLS]`).
+
+2. **Pooling to a single vector**  
+   - SBERT applies a *pooling* operation to the token‑level hidden states to obtain one fixed‑size vector per sentence.  
+   - Common pooling strategies:  
+     * **CLS pooling** – use the hidden state of the `[CLS]` token.  
+     * **Mean pooling** – average all token embeddings (often weighted by a mask to ignore padding).  
+     * **Max pooling** – take the element‑wise maximum across tokens.  
+   - The pooled vector is usually passed through a small feed‑forward layer (sometimes with a non‑linear activation) to produce the final embedding.
+
+3. **Training with a similarity objective**  
+   - SBERT is fine‑tuned on sentence‑pair data (e.g., natural language inference, paraphrase detection).  
+   - The model is trained in a siamese or triplet configuration: two (or three) identical BERT encoders share weights.  
+   - Loss functions such as **contrastive loss**, **triplet loss**, or **cosine‑similarity‑based cross‑entropy** encourage embeddings of semantically similar sentences to be close and dissimilar ones to be far apart in cosine space.
+
+4. **Inference**  
+   - For any new sentence, run it through the encoder, pool, and (optionally) the final projection layer to get its embedding.  
+   - These embeddings can be compared with cosine similarity for retrieval, clustering, or downstream classification.
+
+In short, SBERT turns BERT’s contextual token embeddings into a single, fixed‑size sentence vector by pooling, then fine‑tunes the whole network with a similarity‑aware loss so that the vector space reflects semantic similarity.",1.029,0.6721,4.21,4.21
+15,What are scaling laws for neural language models?,LLM,advanced,"parameters, compute, data, power law, performance","**Scaling laws for neural language models** describe how key performance metrics (e.g., perplexity, accuracy, or loss) change as you increase three main resources:
+
+| Resource | Typical scaling exponent | Interpretation |
+|----------|--------------------------|----------------|
+| **Model size** (number of parameters, \(N\)) | \(\text{Loss} \propto N^{-\alpha}\) with \(\alpha \approx 0.07\)–0.1 | Doubling parameters gives a modest but consistent reduction in loss. |
+| **Dataset size** (number of tokens, \(D\)) | \(\text{Loss} \propto D^{-\beta}\) with \(\beta \approx 0.07\)–0.1 | More data yields similar diminishing returns as model size. |
+| **Compute budget** (FLOPs, \(C\)) | \(\text{Loss} \propto C^{-\gamma}\) with \(\gamma \approx 0.08\)–0.12 | Training with more compute improves loss, but gains taper off. |
+
+### Key points
+
+1. **Power‑law behavior**: Loss (or perplexity) decreases roughly as a power law in each resource.  
+2. **Diminishing returns**: Exponents are < 0.1, meaning each doubling yields only a few‑percent improvement.  
+3. **Joint scaling**: When all three resources grow together, the loss follows a combined law:
+   \[
+   \text{Loss} \approx A \, N^{-\alpha} D^{-\beta} C^{-\gamma}
+   \]
+   where \(A\) is a constant.  
+4. **Practical implication**: To achieve a target loss, you can trade off model size, data, and compute. For example, a 2× larger model can be compensated by ~1.5× more data or compute.  
+5. **Empirical evidence**: These exponents come from large‑scale studies (e.g., Kaplan et al., 2020; Wei et al., 2022) on transformer language models ranging from millions to billions of parameters.
+
+### Bottom line
+
+Scaling laws provide a quantitative guide: **doubling any of the three resources yields a predictable, sub‑linear improvement in performance**. They help researchers and engineers decide how to allocate budget—whether to build bigger models, gather more data, or invest in more compute.",0.991,0.5893,3.7,4.08

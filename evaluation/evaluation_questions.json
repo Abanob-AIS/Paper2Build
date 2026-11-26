@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "question": "What is Retrieval-Augmented Generation?",
+    "topic": "RAG",
+    "expected_topics": ["retrieval", "generation", "knowledge", "parametric", "non-parametric"],
+    "difficulty": "basic"
+  },
+  {
+    "id": 2,
+    "question": "Why is RAG useful for Large Language Models?",
+    "topic": "RAG",
+    "expected_topics": ["hallucination", "knowledge", "accuracy", "external", "retrieval"],
+    "difficulty": "basic"
+  },
+  {
+    "id": 3,
+    "question": "What is the difference between RAG and traditional LLM generation?",
+    "topic": "RAG",
+    "expected_topics": ["retrieval", "parametric", "external knowledge", "context"],
+    "difficulty": "intermediate"
+  },
+  {
+    "id": 4,
+    "question": "How does document chunking affect retrieval quality?",
+    "topic": "RAG",
+    "expected_topics": ["chunk size", "overlap", "granularity", "context window"],
+    "difficulty": "intermediate"
+  },
+  {
+    "id": 5,
+    "question": "What are text embeddings?",
+    "topic": "Embeddings",
+    "expected_topics": ["vector", "representation", "semantic", "numerical", "meaning"],
+    "difficulty": "basic"
+  },
+  {
+    "id": 6,
+    "question": "How does cosine similarity work?",
+    "topic": "Embeddings",
+    "expected_topics": ["angle", "dot product", "norm", "similarity", "direction"],
+    "difficulty": "basic"
+  },
+  {
+    "id": 7,
+    "question": "What is the role of the Transformer architecture in NLP?",
+    "topic": "Transformers",
+    "expected_topics": ["attention", "self-attention", "encoder", "decoder", "parallelization"],
+    "difficulty": "intermediate"
+  },
+  {
+    "id": 8,
+    "question": "What is Reinforcement Learning from Human Feedback?",
+    "topic": "RLHF",
+    "expected_topics": ["reward model", "human preferences", "fine-tuning", "alignment", "PPO"],
+    "difficulty": "intermediate"
+  },
+  {
+    "id": 9,
+    "question": "What are the main challenges of RAG systems?",
+    "topic": "RAG",
+    "expected_topics": ["retrieval quality", "context length", "noise", "latency"],
+    "difficulty": "intermediate"
+  },
+  {
+    "id": 10,
+    "question": "How can RAG reduce hallucinations in LLMs?",
+    "topic": "RAG",
+    "expected_topics": ["grounding", "evidence", "factual", "external knowledge"],
+    "difficulty": "intermediate"
+  },
+  {
+    "id": 11,
+    "question": "What is Self-RAG and how does it improve upon standard RAG?",
+    "topic": "RAG",
+    "expected_topics": ["self-reflection", "critique", "retrieval decision", "adaptive"],
+    "difficulty": "advanced"
+  },
+  {
+    "id": 12,
+    "question": "How does Dense Passage Retrieval work?",
+    "topic": "RAG",
+    "expected_topics": ["dual encoder", "BERT", "dense vectors", "in-batch negatives"],
+    "difficulty": "advanced"
+  },
+  {
+    "id": 13,
+    "question": "How does the self-attention mechanism work in Transformers?",
+    "topic": "Transformers",
+    "expected_topics": ["query", "key", "value", "scaled dot-product", "multi-head"],
+    "difficulty": "advanced"
+  },
+  {
+    "id": 14,
+    "question": "How does Sentence-BERT generate sentence embeddings?",
+    "topic": "Embeddings",
+    "expected_topics": ["siamese", "triplet", "BERT", "pooling", "sentence-level"],
+    "difficulty": "advanced"
+  },
+  {
+    "id": 15,
+    "question": "What are scaling laws for neural language models?",
+    "topic": "LLM",
+    "expected_topics": ["parameters", "compute", "data", "power law", "performance"],
+    "difficulty": "advanced"
+  }
+]
