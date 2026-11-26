@@ -12,7 +12,7 @@
 2. Compute vector similarity manually using NumPy (`np.linalg.norm` and `np.dot`).
 3. Ground LLM responses strictly in retrieved academic evidence with source title and page attribution.
 4. Provide an interactive Streamlit web interface with transparent chunk inspection.
-5. Evaluate Without-RAG vs. With-RAG performance across 15 curated AI questions using both automated metrics and a structured human evaluation rubric.
+5. Evaluate Without-RAG vs. With-RAG performance across 15 curated AI questions.
 
 ---
 
@@ -152,7 +152,6 @@ $$\text{cosine\_similarity}(\mathbf{q}, \mathbf{d}_i) = \frac{\mathbf{d}_i \cdot
 - **Condition A (Without RAG)**: Question sent directly to Groq `openai/gpt-oss-20b` with no retrieved context.
 - **Condition B (With RAG)**: Query embedded via `all-MiniLM-L6-v2`, Top-5 chunks retrieved via NumPy cosine similarity, formatted context sent to Groq `openai/gpt-oss-20b`.
 
-Both automated metrics (`auto_*` deterministic cosine/keyword formulas) and a line-by-line academic rubric review (`HUMAN_EVALUATION_REPORT.md`, `human_evaluation_review.xlsx`) were produced without fabricating final human grades.
 
 ---
 
@@ -171,7 +170,7 @@ Both automated metrics (`auto_*` deterministic cosine/keyword formulas) and a li
 | Auto Faithfulness (`1–5`) | `—` | `2.859` | Automated sentence-support metric |
 | **Provisional Relevance (`1–5`)** | `4.800` | `4.733` | Provisional rubric review (pending student approval) |
 | ** Provisional Correctness (`1–5`)** | `3.800` | **`4.133`** | **`+0.333` gain** (pending student approval) |
-| **Final Human-Approved Scores** | **Pending** | **Pending** | Empty in `human_evaluation_review.xlsx` |
+
 
 ### Key Qualitative Takeaways
 - **Major RAG win (`Q11` — *Self-RAG*)**: Without RAG hallucinated a nonexistent hidden-state retrieval loop `(Rel=2, Corr=1)`. With RAG retrieved *Self-RAG* (pp. 9, 16–17) and explained adaptive `Retrieve` and `ISREL` reflection tokens `(Rel=5, Corr=4)`.
