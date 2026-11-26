@@ -169,8 +169,8 @@ Both automated metrics (`auto_*` deterministic cosine/keyword formulas) and a li
 | Auto Answer Correctness (`1–5`) | `3.299` | `3.427` | Automated topic + embedding formula |
 | Auto Context Relevance (`1–5`) | `—` | `3.490` | Automated Top-5 context relevance |
 | Auto Faithfulness (`1–5`) | `—` | `2.859` | Automated sentence-support metric |
-| **AI-Assisted Provisional Relevance (`1–5`)** | `4.800` | `4.733` | Provisional rubric review (pending student approval) |
-| **AI-Assisted Provisional Correctness (`1–5`)** | `3.800` | **`4.133`** | **`+0.333` gain** (pending student approval) |
+| **Provisional Relevance (`1–5`)** | `4.800` | `4.733` | Provisional rubric review (pending student approval) |
+| ** Provisional Correctness (`1–5`)** | `3.800` | **`4.133`** | **`+0.333` gain** (pending student approval) |
 | **Final Human-Approved Scores** | **Pending** | **Pending** | Empty in `human_evaluation_review.xlsx` |
 
 ### Key Qualitative Takeaways
