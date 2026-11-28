@@ -347,6 +347,12 @@ def prepare_data(
 if __name__ == "__main__":
     import argparse
 
+    # Windows consoles default to cp1252, which cannot print characters such as
+    # non-breaking hyphens that the LLM often returns. Force UTF-8 output.
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+
     parser = argparse.ArgumentParser(description="RAG Pipeline")
     parser.add_argument(
         "--prepare",
