@@ -4,6 +4,17 @@
 
 **Paper2Build** is an academic Retrieval-Augmented Generation (RAG) chatbot built for course **AIE417**. It answers questions on Retrieval-Augmented Generation, Large Language Models, Transformers, Text Embeddings, RLHF, and Generative AI using a curated corpus of **30 peer-reviewed arXiv research papers**, returning context-grounded answers with paper titles, page numbers, cosine similarity scores, and retrieved excerpts.
 
+### Problem Statement
+
+Students and early-stage practitioners who want to learn how RAG and modern LLMs actually work usually have to read dense, lengthy research papers (often 20–100+ pages each) spread across many sources. General-purpose chatbots answer these questions from memory, so their explanations can be outdated, vague, or simply hallucinated (e.g., inventing how a method works), and they give no way to check where an answer came from. Paper2Build solves this by answering **only from the original research papers** and showing the exact paper, page, and passage behind every answer, so the user can trust and verify what they learn.
+
+### Target Users
+
+- **University students** (e.g., AI/CS courses such as AIE417) studying RAG, Transformers, embeddings, and LLMs who need clear, source-backed explanations.
+- **Instructors and teaching assistants** preparing lectures or assignments who want quick, cited references to the original papers.
+- **Developers and engineers** building RAG/LLM systems who need grounded answers about design choices (chunking, retrieval, embeddings, alignment) without reading every paper end to end.
+- **Junior researchers** doing literature review who want to locate the relevant paper and page quickly.
+
 ---
 
 ## 2. Main Objectives
@@ -23,7 +34,7 @@
 - Explicit refusal behavior when retrieved context lacks sufficient evidence (preventing unsupported hallucination).
 - Configurable Top-K slider (`1–10`, default `5`) and similarity threshold filtering (`0.25`).
 - Dual OpenAI-compatible API architecture supporting **Groq (`openai/gpt-oss-20b`)** as the verified working provider (plus optional Google Gemini config via `.env`).
-- Full 15-question Without-RAG vs. With-RAG evaluation pipeline and human review workbook.
+- Full 15-question Without-RAG vs. With-RAG evaluation pipeline with automated metrics and a manual rubric review.
 
 ---
 
@@ -81,7 +92,7 @@ The corpus consists of **30 verified arXiv papers** (`2013–2024`, `54.01 MB` t
 | RLHF and Alignment | 2 | `paper_27` – `paper_28` |
 | Generative AI | 2 | `paper_29` – `paper_30` |
 
-*Redistribution note*: Original arXiv e-prints are included for academic reproducibility (course AIE417) with full arXiv IDs and attributions in `data/metadata.csv` and `paper_catalog.py`. They can also be re-fetched directly via `python download_papers.py`.
+*Redistribution note*: Original arXiv e-prints are included for academic reproducibility (course AIE417) with full arXiv IDs and attributions in `data/metadata.csv`. Each paper can also be re-downloaded from `https://arxiv.org/abs/<arxiv_id>` using the IDs listed there.
 
 ---
 
@@ -168,8 +179,10 @@ $$\text{cosine\_similarity}(\mathbf{q}, \mathbf{d}_i) = \frac{\mathbf{d}_i \cdot
 | Auto Answer Correctness (`1–5`) | `3.299` | `3.427` | Automated topic + embedding formula |
 | Auto Context Relevance (`1–5`) | `—` | `3.490` | Automated Top-5 context relevance |
 | Auto Faithfulness (`1–5`) | `—` | `2.859` | Automated sentence-support metric |
-| **Provisional Relevance (`1–5`)** | `4.800` | `4.733` | Provisional rubric review (pending student approval) |
-| ** Provisional Correctness (`1–5`)** | `3.800` | **`4.133`** | **`+0.333` gain** (pending student approval) |
+| **Manual Rubric Relevance (`1–5`)** | `4.800` | `4.733` | Manual review of the 15 answer pairs |
+| **Manual Rubric Correctness (`1–5`)** | `3.800` | **`4.133`** | **`+0.333` gain** with RAG |
+
+*Automated scores* are deterministic formulas (see `evaluation/results/groq_comparison_report.md`, section 2) and are stored per question in the result CSVs. *Manual rubric scores* were assigned by reading each generated answer against the expected answer and the retrieved paper excerpts (Relevance: does it answer the question asked; Correctness: is it factually accurate).
 
 
 ### Key Qualitative Takeaways
@@ -192,7 +205,7 @@ $$\text{cosine\_similarity}(\mathbf{q}, \mathbf{d}_i) = \frac{\mathbf{d}_i \cdot
 ## 17. Installation Instructions (Windows)
 
 ```bat
-cd AI_Research_Assistant
+cd Paper2Build
 
 :: 1. Create and activate virtual environment
 python -m venv .venv
@@ -248,21 +261,18 @@ CLI quick test:
 .venv\Scripts\python.exe rag_pipeline.py --question "What is Retrieval-Augmented Generation?"
 ```
 
-Offline unit & smoke suite:
+Offline unit tests for the NumPy cosine similarity, Top-K retrieval, and context builder:
 ```bat
-.venv\Scripts\python.exe smoke_test.py
+.venv\Scripts\python.exe retriever.py
 ```
 
 ---
 
 ## 20. How to Prepare the Knowledge Base (If Rebuilding From Scratch)
 
-The repository already ships with `data/processed_chunks.json` and `storage/document_embeddings.npy`. To rebuild from the 30 PDFs (or re-download from arXiv):
+The repository already ships with `data/processed_chunks.json` and `storage/document_embeddings.npy`. To rebuild them from the 30 PDFs in `data/papers/`:
 
 ```bat
-:: Optional: verify/download 30 arXiv papers
-.venv\Scripts\python.exe download_papers.py
-
 :: Rebuild chunks + 384-dim document embeddings
 .venv\Scripts\python.exe rag_pipeline.py --prepare
 ```
@@ -284,7 +294,7 @@ The repository already ships with `data/processed_chunks.json` and `storage/docu
 ## 22. Project Directory Structure
 
 ```text
-AI_Research_Assistant/
+Paper2Build/
 ├── app.py                                # Streamlit web UI
 ├── config.py                             # Central settings & API provider defaults
 ├── document_loader.py                    # PyMuPDF PDF extraction
@@ -295,7 +305,6 @@ AI_Research_Assistant/
 ├── llm.py                                # Groq & Gemini OpenAI-compatible API client
 ├── rag_pipeline.py                       # End-to-end RAG orchestration
 ├── evaluation.py                         # 15-question evaluation runner & report generator
-├── paper_catalog.py                      # 30 primary + reserve arXiv paper definitions
 ├── requirements.txt                      # Pinned Python dependencies
 ├── .env.example                          # Placeholder environment template (no real secrets)
 ├── .gitignore                            # Excludes .env, .venv, __pycache__, backups
@@ -303,7 +312,7 @@ AI_Research_Assistant/
 ├── data/
 │   ├── DATASET_DOCUMENTATION.md          # Corpus structure & arXiv attribution
 │   ├── metadata.csv                      # Metadata for all 30 papers
-│   ├── verification_report.csv           # 30/30 PDF integrity log (used by smoke_test.py)
+│   ├── verification_report.csv           # 30/30 PDF integrity verification log
 │   ├── processed_chunks.json             # 1,367 extracted & cleaned text chunks
 │   └── papers/                           # 30 academic PDFs (paper_01.pdf - paper_30.pdf)
 ├── storage/

@@ -1,5 +1,5 @@
 """
-app.py - Streamlit chatbot interface for the AI Research Assistant (Phase 7).
+app.py - Streamlit chatbot interface for Paper2Build (Phase 7).
 
 What this module does
 ---------------------
@@ -32,7 +32,7 @@ from config import (
 # Page configuration
 # ---------------------------------------------------------------------------
 st.set_page_config(
-    page_title="AI Research Assistant",
+    page_title="Paper2Build",
     page_icon="🤖",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -101,7 +101,7 @@ if "pipeline_error" not in st.session_state:
 # Sidebar
 # ---------------------------------------------------------------------------
 with st.sidebar:
-    st.title("🤖 AI Research Assistant")
+    st.title("🤖 Paper2Build")
     st.markdown(
         "An academic chatbot powered by **Retrieval-Augmented Generation (RAG)** "
         "that answers questions using 30 research papers on AI, LLMs, and Transformers."
@@ -203,7 +203,7 @@ with st.sidebar:
 # ---------------------------------------------------------------------------
 # Main area
 # ---------------------------------------------------------------------------
-st.title("🤖 AI Research Assistant")
+st.title("🤖 Paper2Build")
 st.markdown(
     "Ask questions about **RAG, LLMs, Transformers, Embeddings, RLHF, and Generative AI** "
     "research. Answers are grounded in 30 academic papers."

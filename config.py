@@ -18,7 +18,7 @@ import os
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-# python-dotenv is optional at import time so that download_papers.py can run
+# python-dotenv is optional at import time so that lightweight scripts can run
 # with only PyMuPDF installed. If it is installed, `.env` is loaded.
 try:
     from dotenv import load_dotenv
@@ -55,7 +55,7 @@ def ensure_directories() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Dataset collection and PDF validation (used by download_papers.py)
+# Dataset collection and PDF validation (used when building the knowledge base)
 # --------------------------------------------------------------------------- #
 TARGET_PAPERS = 30            # the goal
 MIN_PAPERS_REQUIRED = 20      # the assignment minimum

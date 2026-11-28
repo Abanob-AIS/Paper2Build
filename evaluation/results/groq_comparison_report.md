@@ -332,6 +332,6 @@
 - **Citation Formatting Rate**: `citation_rate_pct` is `60.0%` (`9/15` RAG answers) even though retrieved sources and pages are tracked in metadata and prompt context, showing room to enforce inline paper/page citations more consistently in RAG responses.
 
 
-Summary of provisional rubric averages (`1–5` scale, pending human approval):
+Summary of manual rubric averages (`1–5` scale, manual review):
 - **Without RAG**: Relevance `4.800` | Correctness `3.800`
 - **With RAG**: Relevance `4.733` | Correctness `4.133` (`+0.333` correctness improvement)

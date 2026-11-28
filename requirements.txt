@@ -1,4 +1,4 @@
-# AI Research Assistant - Python 3.10+ (Windows 64-bit compatible)
+# Paper2Build - Python 3.10+ (Windows 64-bit compatible)
 # Tested core libraries: PyMuPDF 1.28.2, NumPy, Pandas, Streamlit 1.57.0
 #
 # IMPORTANT FOR DISK SPACE & COMPATIBILITY:

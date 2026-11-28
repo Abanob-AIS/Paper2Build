@@ -1,4 +1,4 @@
-# Dataset Documentation — AI Research Assistant (AIE417)
+# Dataset Documentation — Paper2Build (AIE417)
 
 ## Overview
 
